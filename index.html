@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -276,4 +277,601 @@
                             <span class="text-xs font-semibold text-purple-900 dark:text-purple-300 flex items-center gap-1.5">
                                 <i data-lucide="compass" class="w-3.5 h-3.5"></i> 2. CONTEXT / LATAR BELAKANG
                             </span>
-                            <button class="copy-s
+                            <button class="copy-sec-btn text-[11px] text-purple-700 dark:text-purple-300 hover:underline" data-target="contextContent">Salin Bagian Ini</button>
+                        </div>
+                        <div class="p-3">
+                            <textarea id="contextContent" class="w-full bg-transparent border-0 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none resize-none" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 3. CORE TASK -->
+                    <div class="border border-blue-200 dark:border-blue-900/60 rounded-xl bg-blue-50/30 dark:bg-blue-950/20 overflow-hidden">
+                        <div class="bg-blue-100/60 dark:bg-blue-900/40 px-3 py-1.5 flex items-center justify-between border-b border-blue-200 dark:border-blue-900/50">
+                            <span class="text-xs font-semibold text-blue-900 dark:text-blue-300 flex items-center gap-1.5">
+                                <i data-lucide="check-square" class="w-3.5 h-3.5"></i> 3. CORE TASK / TUGAS UTAMA
+                            </span>
+                            <button class="copy-sec-btn text-[11px] text-blue-700 dark:text-blue-300 hover:underline" data-target="taskContent">Salin Bagian Ini</button>
+                        </div>
+                        <div class="p-3">
+                            <textarea id="taskContent" class="w-full bg-transparent border-0 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none resize-none" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 4. CONSTRAINTS & RULES -->
+                    <div class="border border-emerald-200 dark:border-emerald-900/60 rounded-xl bg-emerald-50/30 dark:bg-emerald-950/20 overflow-hidden">
+                        <div class="bg-emerald-100/60 dark:bg-emerald-900/40 px-3 py-1.5 flex items-center justify-between border-b border-emerald-200 dark:border-emerald-900/50">
+                            <span class="text-xs font-semibold text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5">
+                                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> 4. ATURAN & BATASAN (RULES & CONSTRAINTS)
+                            </span>
+                            <button class="copy-sec-btn text-[11px] text-emerald-700 dark:text-emerald-300 hover:underline" data-target="rulesContent">Salin Bagian Ini</button>
+                        </div>
+                        <div class="p-3">
+                            <textarea id="rulesContent" class="w-full bg-transparent border-0 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none resize-none" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 5. OUTPUT FORMAT -->
+                    <div class="border border-amber-200 dark:border-amber-900/60 rounded-xl bg-amber-50/30 dark:bg-amber-950/20 overflow-hidden">
+                        <div class="bg-amber-100/60 dark:bg-amber-900/40 px-3 py-1.5 flex items-center justify-between border-b border-amber-200 dark:border-amber-900/50">
+                            <span class="text-xs font-semibold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+                                <i data-lucide="layout" class="w-3.5 h-3.5"></i> 5. OUTPUT FORMAT / FORMAT HASIL
+                            </span>
+                            <button class="copy-sec-btn text-[11px] text-amber-700 dark:text-amber-300 hover:underline" data-target="formatContent">Salin Bagian Ini</button>
+                        </div>
+                        <div class="p-3">
+                            <textarea id="formatContent" class="w-full bg-transparent border-0 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none resize-none" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 6. EXAMPLES -->
+                    <div class="border border-rose-200 dark:border-rose-900/60 rounded-xl bg-rose-50/30 dark:bg-rose-950/20 overflow-hidden">
+                        <div class="bg-rose-100/60 dark:bg-rose-900/40 px-3 py-1.5 flex items-center justify-between border-b border-rose-200 dark:border-rose-900/50">
+                            <span class="text-xs font-semibold text-rose-900 dark:text-rose-300 flex items-center gap-1.5">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> 6. EXAMPLES / CONTOH (FEW-SHOT)
+                            </span>
+                            <button class="copy-sec-btn text-[11px] text-rose-700 dark:text-rose-300 hover:underline" data-target="exampleContent">Salin Bagian Ini</button>
+                        </div>
+                        <div class="p-3">
+                            <textarea id="exampleContent" class="w-full bg-transparent border-0 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none resize-none" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Combined Textarea View (Full Markdown Text Output) -->
+                <div id="fullTextOutput" class="hidden flex-1 p-4">
+                    <textarea id="fullPromptTextArea" class="w-full h-full min-h-[500px] p-4 font-mono text-xs bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none leading-relaxed" placeholder="Prompt lengkap akan muncul di sini..."></textarea>
+                </div>
+
+                <!-- Card Footer Controls -->
+                <div id="resultFooter" class="hidden p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-xs text-slate-400">
+                        <span id="charCount">0</span> karakter
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button id="testPromptBtn" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                            <span>Uji Prompt Langsung</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for Test Prompt Execution Output -->
+    <div id="testModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="cpu" class="w-5 h-5 text-emerald-500"></i>
+                    <h3 class="font-semibold text-sm text-slate-900 dark:text-slate-100">Uji Coba Hasil Master Prompt</h3>
+                </div>
+                <button id="closeTestModal" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="p-4 overflow-y-auto flex-1 space-y-3">
+                <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 p-2.5 rounded-lg">
+                    💡 Menjalankan Master Prompt di atas menggunakan Gemini API untuk melihat hasil kinerjanya.
+                </div>
+                
+                <div id="testLoader" class="py-8 flex flex-col items-center justify-center text-center space-y-2">
+                    <i data-lucide="loader-2" class="w-6 h-6 text-emerald-500 animate-spin"></i>
+                    <p class="text-xs text-slate-400">AI sedang mengeksekusi instruksi prompt Anda...</p>
+                </div>
+
+                <div id="testResultArea" class="hidden">
+                    <label class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Hasil Eksekusi AI:</label>
+                    <div id="testResultContent" class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-mono text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed max-h-[400px] overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex justify-end">
+                <button id="closeTestModalBtn" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-medium hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Structure Modal Info -->
+    <div id="structureModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl shadow-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5 text-indigo-500"></i>
+                    Panduan Struktur Master Prompt
+                </h3>
+                <button id="closeStructureModal" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+                <p>
+                    Aplikasi ini menggunakan kerangka kerja <b>Master Prompt Structuring</b> untuk memastikan LLM (Large Language Model) memberikan respon yang konsisten, tepat sasaran, dan minim halusinasi.
+                </p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><b>1. Role / Peran:</b> Menentukan identitas dan keahlian spesifik yang harus diadopsi oleh AI.</li>
+                    <li><b>2. Context / Latar Belakang:</b> Memberikan informasi pendukung tentang mengapa tugas ini dilakukan dan siapa audiens utamanya.</li>
+                    <li><b>3. Core Task / Tugas Utama:</b> Instruksi operasional yang harus dijalankan.</li>
+                    <li><b>4. Rules & Constraints / Aturan:</b> Batasan tegas seperti jumlah kata, nada bicara, hal yang dilarang, atau format sintaksis.</li>
+                    <li><b>5. Output Format / Format Hasil:</b> Struktur spesifik tampilan jawaban (misal: JSON, Tabel, Bullet Points, atau Markdown).</li>
+                    <li><b>6. Examples / Contoh:</b> Contoh input-output (Few-shot prompting) untuk memandu AI.</li>
+                </ul>
+            </div>
+
+            <div class="pt-2 text-right">
+                <button id="gotItBtn" class="px-4 py-2 bg-indigo-600 text-white text-xs font-medium rounded-lg hover:bg-indigo-700 transition">
+                    Paham, Kembali ke App
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Key Settings Modal -->
+    <div id="apiKeyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md shadow-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                    <i data-lucide="key" class="w-5 h-5 text-indigo-500"></i>
+                    Pengaturan Gemini API Key
+                </h3>
+                <button id="closeApiKeyModal" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+                <p>
+                    Jika aplikasi ini sudah di-deploy ke <b>Vercel</b>, Anda <b>tidak perlu</b> mengisi API Key di sini karena server sudah menyimpannya secara otomatis.
+                </p>
+                <p>
+                    Isi kolom ini hanya jika Anda ingin menggunakan Google Gemini API Key pribadi (disimpan lokal di browser Anda).
+                </p>
+                <div>
+                    <label for="apiKeyInput" class="block font-medium text-slate-700 dark:text-slate-300 mb-1">API Key</label>
+                    <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100">
+                </div>
+                <p class="text-[11px] text-slate-400">
+                    Belum punya key? Dapatkan gratis di <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-indigo-500 hover:underline">Google AI Studio</a>.
+                </p>
+            </div>
+
+            <div class="pt-2 flex justify-end gap-2">
+                <button id="clearApiKeyBtn" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    Hapus
+                </button>
+                <button id="saveApiKeyBtn" class="px-4 py-2 bg-indigo-600 text-white text-xs font-medium rounded-lg hover:bg-indigo-700 transition">
+                    Simpan Key
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-2.5 rounded-xl text-xs shadow-xl flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i data-lucide="check-circle" id="toastIcon" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMsg">Notifikasi</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // ============================================================
+        // KONFIGURASI ENDPOINT
+        // Saat di-deploy di Vercel, biarkan USE_VERCEL_PROXY = true
+        // agar otomatis memanggil /api/gemini tanpa membocorkan API Key.
+        // ============================================================
+        const USE_VERCEL_PROXY = true;
+        const VERCEL_PROXY_URL = "/api/gemini";
+        const DEFAULT_GEMINI_API_KEY = "";
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        });
+
+        // DOM Elements
+        const shortPromptInput = document.getElementById('shortPrompt');
+        const toneSelect = document.getElementById('toneSelect');
+        const langSelect = document.getElementById('langSelect');
+        const generateBtn = document.getElementById('generateBtn');
+
+        const emptyState = document.getElementById('emptyState');
+        const loadingState = document.getElementById('loadingState');
+        const structuredOutput = document.getElementById('structuredOutput');
+        const fullTextOutput = document.getElementById('fullTextOutput');
+        const fullPromptTextArea = document.getElementById('fullPromptTextArea');
+        const resultFooter = document.getElementById('resultFooter');
+        const promptBadge = document.getElementById('promptBadge');
+        const charCount = document.getElementById('charCount');
+
+        const viewToggleBtn = document.getElementById('viewToggleBtn');
+        const viewModeLabel = document.getElementById('viewModeLabel');
+        const copyPromptBtn = document.getElementById('copyPromptBtn');
+        const testPromptBtn = document.getElementById('testPromptBtn');
+
+        // Textarea elements for segments
+        const roleContent = document.getElementById('roleContent');
+        const contextContent = document.getElementById('contextContent');
+        const taskContent = document.getElementById('taskContent');
+        const rulesContent = document.getElementById('rulesContent');
+        const formatContent = document.getElementById('formatContent');
+        const exampleContent = document.getElementById('exampleContent');
+
+        let isBlockView = true;
+
+        // Template Quick Inputs
+        document.querySelectorAll('.template-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                shortPromptInput.value = btn.getAttribute('data-text');
+                shortPromptInput.focus();
+            });
+        });
+
+        // Toast Helper Function
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            const toastIcon = document.getElementById('toastIcon');
+            toastMsg.textContent = message;
+            if (isError) {
+                toastIcon.setAttribute('data-lucide', 'alert-circle');
+                toastIcon.className = 'w-4 h-4 text-rose-400 dark:text-rose-600';
+            } else {
+                toastIcon.setAttribute('data-lucide', 'check-circle');
+                toastIcon.className = 'w-4 h-4 text-emerald-400 dark:text-emerald-600';
+            }
+            lucide.createIcons();
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Auto resize textareas
+        function adjustTextareaHeight(el) {
+            el.style.height = 'auto';
+            el.style.height = (el.scrollHeight + 4) + 'px';
+        }
+
+        [roleContent, contextContent, taskContent, rulesContent, formatContent, exampleContent].forEach(el => {
+            el.addEventListener('input', () => {
+                adjustTextareaHeight(el);
+                updateFullPromptFromSegments();
+            });
+        });
+
+        // Sync Full Text with Segments
+        function updateFullPromptFromSegments() {
+            const fullText = `### 1. ROLE & PERSONA
+${roleContent.value.trim()}
+
+### 2. CONTEXT & BACKGROUND
+${contextContent.value.trim()}
+
+### 3. CORE TASK
+${taskContent.value.trim()}
+
+### 4. CONSTRAINTS & RULES
+${rulesContent.value.trim()}
+
+### 5. OUTPUT FORMAT
+${formatContent.value.trim()}
+
+### 6. EXAMPLES
+${exampleContent.value.trim()}`;
+
+            fullPromptTextArea.value = fullText;
+            charCount.textContent = fullText.length;
+        }
+
+        function updateSegmentsFromFullText() {
+            // Basic parser fallback if edited in full text mode
+            fullPromptTextArea.addEventListener('input', () => {
+                charCount.textContent = fullPromptTextArea.value.length;
+            });
+        }
+
+        // View Mode Toggle (Block View vs Full Markdown Text)
+        viewToggleBtn.addEventListener('click', () => {
+            isBlockView = !isBlockView;
+            if (isBlockView) {
+                structuredOutput.classList.remove('hidden');
+                fullTextOutput.classList.add('hidden');
+                viewModeLabel.textContent = "Tampilan Blok";
+            } else {
+                structuredOutput.classList.add('hidden');
+                fullTextOutput.classList.remove('hidden');
+                viewModeLabel.textContent = "Tampilan Markdown";
+            }
+        });
+
+        // Copying Logic
+        copyPromptBtn.addEventListener('click', () => {
+            const textToCopy = fullPromptTextArea.value;
+            if (!textToCopy) return;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast("Master Prompt berhasil disalin ke clipboard!");
+            }).catch(() => {
+                // Fallback copy
+                fullPromptTextArea.select();
+                document.execCommand('copy');
+                showToast("Master Prompt disalin!");
+            });
+        });
+
+        document.querySelectorAll('.copy-sec-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const targetId = e.target.getAttribute('data-target');
+                const targetEl = document.getElementById(targetId);
+                if (targetEl && targetEl.value) {
+                    navigator.clipboard.writeText(targetEl.value).then(() => {
+                        showToast("Bagian berhasil disalin!");
+                    });
+                }
+            });
+        });
+
+        // Modals Logic
+        const structureModal = document.getElementById('structureModal');
+        document.getElementById('structureModalBtn').addEventListener('click', () => {
+            structureModal.classList.remove('hidden');
+        });
+        document.getElementById('closeStructureModal').addEventListener('click', () => {
+            structureModal.classList.add('hidden');
+        });
+        document.getElementById('gotItBtn').addEventListener('click', () => {
+            structureModal.classList.add('hidden');
+        });
+
+        // API Key Modal Logic
+        const apiKeyModal = document.getElementById('apiKeyModal');
+        const apiKeyInput = document.getElementById('apiKeyInput');
+        
+        function getApiKey() {
+            return localStorage.getItem('gemini_api_key') || DEFAULT_GEMINI_API_KEY.trim();
+        }
+
+        // Helper terpadu untuk memanggil Gemini API (via Vercel Proxy atau langsung)
+        async function callGeminiAPI(payload) {
+            const customKey = getApiKey();
+            let apiUrl = "";
+
+            if (customKey) {
+                // Jika pengguna mengisi API Key pribadi di modal, panggil langsung
+                apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(customKey)}`;
+            } else if (USE_VERCEL_PROXY) {
+                // Default di Vercel: panggil Serverless Function /api/gemini
+                apiUrl = VERCEL_PROXY_URL;
+            } else {
+                throw new Error("API Key belum diatur. Silakan klik tombol API Key di pojok kanan atas.");
+            }
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                const errData = await response.json().catch(() => ({}));
+                const errMsg = errData?.error?.message || response.statusText || `HTTP ${response.status}`;
+                throw new Error(`API Error (${response.status}): ${errMsg}`);
+            }
+
+            return await response.json();
+        }
+
+        document.getElementById('apiKeyModalBtn').addEventListener('click', () => {
+            apiKeyInput.value = getApiKey();
+            apiKeyModal.classList.remove('hidden');
+        });
+        document.getElementById('closeApiKeyModal').addEventListener('click', () => {
+            apiKeyModal.classList.add('hidden');
+        });
+        document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+            const key = apiKeyInput.value.trim();
+            if (!key) {
+                showToast("API Key tidak boleh kosong!", true);
+                return;
+            }
+            localStorage.setItem('gemini_api_key', key);
+            apiKeyModal.classList.add('hidden');
+            showToast("API Key berhasil disimpan!");
+        });
+        document.getElementById('clearApiKeyBtn').addEventListener('click', () => {
+            localStorage.removeItem('gemini_api_key');
+            apiKeyInput.value = '';
+            apiKeyModal.classList.add('hidden');
+            showToast("API Key dihapus.");
+        });
+
+        // LLM Generation using Gemini API
+        generateBtn.addEventListener('click', async () => {
+            const userInput = shortPromptInput.value.trim();
+            if (!userInput) {
+                showToast("Masukkan prompt singkat terlebih dahulu!", true);
+                return;
+            }
+
+            // UI Loading state
+            emptyState.classList.add('hidden');
+            structuredOutput.classList.add('hidden');
+            fullTextOutput.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            resultFooter.classList.add('hidden');
+            generateBtn.disabled = true;
+
+            const tone = toneSelect.value;
+            const targetLang = langSelect.value;
+
+            const systemInstruction = `Anda adalah seorang Pakar Prompt Engineering (Prompt Architect) tingkat dunia. 
+Tugas Anda adalah mengonversi instruksi/prompt singkat pengguna menjadi sebuah Master Prompt yang sangat terstruktur, komprehensif, dan efektif.
+
+Struktur Master Prompt HARUS mengikuti 6 komponen utama ini:
+1. role: Identitas, kepakaran, dan persona AI.
+2. context: Latar belakang masalah, tujuan, dan siapa audiens utamanya.
+3. core_task: Langkah-langkah detail tugas yang harus dikerjakan AI.
+4. constraints_rules: Batasan, nada bicara, poin larangan, dan aturan teknis.
+5. output_format: Format spesifik dari jawaban akhir (Markdown, JSON, Tabel, Bullet Point, dsb).
+6. examples: Contoh input-output (Few-shot) jika relevan untuk memandu AI.
+
+Aturan Tambahan:
+- Gaya Bahasa Output: ${tone}
+- Bahasa Penyampaian Master Prompt: ${targetLang}
+- Kembalikan HANYA format JSON valid sesuai schema yang diminta.`;
+
+            const promptQuery = `Tolong kembangkan prompt singkat berikut menjadi Master Prompt terstruktur sesuai 6 komponen di atas:
+
+Prompt Singkat: "${userInput}"`;
+
+            const payload = {
+                contents: [
+                    { role: "user", parts: [{ text: promptQuery }] }
+                ],
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            role: { type: "STRING" },
+                            context: { type: "STRING" },
+                            core_task: { type: "STRING" },
+                            constraints_rules: { type: "STRING" },
+                            output_format: { type: "STRING" },
+                            examples: { type: "STRING" }
+                        },
+                        required: ["role", "context", "core_task", "constraints_rules", "output_format", "examples"]
+                    }
+                }
+            };
+
+            try {
+                const result = await callGeminiAPI(payload);
+                const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (!jsonText) {
+                    throw new Error("Respon AI kosong.");
+                }
+
+                const data = JSON.parse(jsonText);
+
+                // Fill Textareas
+                roleContent.value = data.role || "";
+                contextContent.value = data.context || "";
+                taskContent.value = data.core_task || "";
+                rulesContent.value = data.constraints_rules || "";
+                formatContent.value = data.output_format || "";
+                exampleContent.value = data.examples || "";
+
+                // Adjust Heights
+                [roleContent, contextContent, taskContent, rulesContent, formatContent, exampleContent].forEach(adjustTextareaHeight);
+
+                // Update Master Prompt Full View
+                updateFullPromptFromSegments();
+
+                // Show Results UI
+                loadingState.classList.add('hidden');
+                if (isBlockView) {
+                    structuredOutput.classList.remove('hidden');
+                } else {
+                    fullTextOutput.classList.remove('hidden');
+                }
+                resultFooter.classList.remove('hidden');
+                promptBadge.classList.remove('hidden');
+
+                showToast("Master Prompt berhasil dibuat!");
+
+            } catch (err) {
+                console.error(err);
+                loadingState.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                showToast("Gagal menghasilkan Master Prompt: " + err.message, true);
+            } finally {
+                generateBtn.disabled = false;
+            }
+        });
+
+        // Test Generated Prompt Directly
+        const testModal = document.getElementById('testModal');
+        const testLoader = document.getElementById('testLoader');
+        const testResultArea = document.getElementById('testResultArea');
+        const testResultContent = document.getElementById('testResultContent');
+
+        testPromptBtn.addEventListener('click', async () => {
+            const masterPrompt = fullPromptTextArea.value.trim();
+            if (!masterPrompt) return;
+
+            testModal.classList.remove('hidden');
+            testLoader.classList.remove('hidden');
+            testResultArea.classList.add('hidden');
+
+            const payload = {
+                contents: [{ parts: [{ text: masterPrompt }] }]
+            };
+
+            try {
+                const result = await callGeminiAPI(payload);
+                const outputText = result.candidates?.[0]?.content?.parts?.[0]?.text || "Tidak ada respon yang dihasilkan.";
+
+                testResultContent.textContent = outputText;
+                testLoader.classList.add('hidden');
+                testResultArea.classList.remove('hidden');
+
+            } catch (err) {
+                testResultContent.textContent = "Terjadi kesalahan saat menguji prompt: " + err.message;
+                testLoader.classList.add('hidden');
+                testResultArea.classList.remove('hidden');
+            }
+        });
+
+        const closeTestModalHandler = () => testModal.classList.add('hidden');
+        document.getElementById('closeTestModal').addEventListener('click', closeTestModalHandler);
+        document.getElementById('closeTestModalBtn').addEventListener('click', closeTestModalHandler);
+
+    </script>
+</body>
+</html>
+```
